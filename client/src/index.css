@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/instrument-sans';
+
+@theme {
+  --color-ink: #141b2e;
+  --color-paper: #f4f5f8;
+  --color-line: #dfe2ea;
+  --color-muted: #5d667c;
+  --color-accent: #3d49d6;
+  --color-done: #176e49;
+  --color-wait: #95600c;
+  --color-urgent: #b92a46;
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-sans: 'Instrument Sans Variable', sans-serif;
+}
+
+body { @apply bg-paper text-ink font-sans antialiased; }
+h1, h2, h3 { @apply font-display tracking-tight; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+
+@utility btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors; }
+.btn-primary { @apply btn bg-accent text-white hover:bg-[#3039b4]; }
+.btn-quiet { @apply btn border border-line bg-white hover:bg-paper; }
+.field { @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm focus:border-accent; }
+
+dialog { margin: auto; max-height: 92dvh; color: var(--color-ink); }
+dialog::backdrop { background: rgb(20 27 46 / 0.55); }
+dialog.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; }
+dialog[open] { animation: enter 0.18s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
