@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Modal from './Modal.jsx';
 import { StatusBadge, Priority, formatDate } from './Badges.jsx';
 import { getTicket, updateStatus, deleteTicket } from '../services/api.js';
@@ -8,18 +8,26 @@ export default function TicketDetails({ id, onClose, onChanged }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const inFlight = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
     setTicket(null);
     setError('');
+    setConfirming(false);
     getTicket(id, controller.signal)
-      .then(setTicket)
-      .catch((e) => e.name !== 'AbortError' && setError(e.message));
+      .then((data) => {
+        if (!controller.signal.aborted) setTicket(data);
+      })
+      .catch((e) => {
+        if (!controller.signal.aborted && e.name !== 'AbortError') setError(e.message);
+      });
     return () => controller.abort();
   }, [id]);
 
   async function run(action, after) {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setError('');
     try {
@@ -28,6 +36,7 @@ export default function TicketDetails({ id, onClose, onChanged }) {
       setError(e.message);
       if (e.status === 404) { setTicket(null); onChanged(); }
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   }

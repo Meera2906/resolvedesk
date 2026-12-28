@@ -78,12 +78,12 @@ export default function Dashboard() {
 
         <section className="rounded-xl border border-line bg-white" aria-busy={loading}>
           <div className="grid gap-2 border-b border-line p-4 sm:grid-cols-[1fr_auto_auto]">
-            <input type="search" aria-label="Search by title" placeholder="Search by title" className="field" maxLength={150} value={q} onChange={(e) => setQ(e.target.value)} />
-            <select aria-label="Filter by status" className="field" value={status} onChange={(e) => setParam('status', e.target.value)}>
+            <input id="search-tickets" name="q" type="search" aria-label="Search by title" placeholder="Search by title" className="field" maxLength={150} value={q} onChange={(e) => setQ(e.target.value)} />
+            <select id="filter-status" name="status" aria-label="Filter by status" className="field" value={status} onChange={(e) => setParam('status', e.target.value)}>
               <option value="">All statuses</option>
               {STATUSES.map((s) => <option key={s}>{s}</option>)}
             </select>
-            <select aria-label="Sort" className="field" value={sort} onChange={(e) => setSort(e.target.value)}>
+            <select id="sort-tickets" name="sort" aria-label="Sort" className="field" value={sort} onChange={(e) => setSort(e.target.value)}>
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
             </select>

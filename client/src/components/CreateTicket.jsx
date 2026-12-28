@@ -44,23 +44,30 @@ export default function CreateTicket({ onClose, onCreated }) {
   return (
     <Modal title="Create ticket" onClose={onClose}>
       <form onSubmit={submit} noValidate className="space-y-4">
+        <p className="text-xs text-muted"><span className="text-urgent" aria-hidden="true">*</span> Required fields</p>
         <div>
-          <label htmlFor="title" className="mb-1 block text-sm font-semibold">Title</label>
-          <input {...a11y('title')} maxLength={150} placeholder="What is going wrong?" autoFocus />
+          <label htmlFor="title" className="mb-1 block text-sm font-semibold">
+            Title <span className="text-urgent" aria-hidden="true">*</span>
+          </label>
+          <input {...a11y('title')} required aria-required="true" maxLength={150} placeholder="What is going wrong?" autoFocus />
           {problem('title')}
         </div>
         <div>
-          <label htmlFor="description" className="mb-1 block text-sm font-semibold">Description</label>
-          <textarea {...a11y('description')} maxLength={5000} rows={6} placeholder="Steps to reproduce, who is affected, since when" />
+          <label htmlFor="description" className="mb-1 block text-sm font-semibold">
+            Description <span className="text-urgent" aria-hidden="true">*</span>
+          </label>
+          <textarea {...a11y('description')} required aria-required="true" maxLength={5000} rows={6} placeholder="Steps to reproduce, who is affected, since when" />
           <p className="mt-1 text-right text-xs text-muted">{form.description.length} / 5000</p>
           {problem('description')}
         </div>
-        <fieldset>
-          <legend className="mb-1 text-sm font-semibold">Priority</legend>
+        <fieldset aria-required="true">
+          <legend className="mb-1 text-sm font-semibold">
+            Priority <span className="text-urgent" aria-hidden="true">*</span>
+          </legend>
           <div className="grid grid-cols-3 gap-2">
             {['Low', 'Medium', 'High'].map((level) => (
               <label key={level} className="cursor-pointer rounded-lg border border-line py-2 text-center text-sm font-semibold has-checked:border-accent has-checked:bg-accent/10 has-focus-visible:outline-2 has-focus-visible:outline-accent">
-                <input type="radio" name="priority" value={level} checked={form.priority === level} onChange={set} className="sr-only" />
+                <input type="radio" name="priority" value={level} checked={form.priority === level} onChange={set} required className="sr-only" />
                 {level}
               </label>
             ))}
