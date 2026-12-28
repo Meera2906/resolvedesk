@@ -1,12 +1,21 @@
 const STATUS = {
-  Open: 'bg-accent/10 text-accent',
-  'In Progress': 'bg-amber-100 text-wait',
-  Resolved: 'bg-emerald-100 text-done',
+  Open: 'bg-accent/10 text-accent ring-1 ring-inset ring-accent/20',
+  'In Progress': 'bg-amber-50 text-wait ring-1 ring-inset ring-amber-500/25',
+  Resolved: 'bg-emerald-50 text-done ring-1 ring-inset ring-emerald-600/25',
+};
+const STATUS_DOT = {
+  Open: 'bg-accent',
+  'In Progress': 'bg-amber-500',
+  Resolved: 'bg-emerald-600',
 };
 const PRIORITY = { Low: ['text-muted', 1], Medium: ['text-wait', 2], High: ['text-urgent', 3] };
+export const PRIORITY_RAIL = { Low: 'bg-slate-300', Medium: 'bg-amber-500', High: 'bg-urgent' };
 
 export const StatusBadge = ({ status }) => (
-  <span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS[status]}`}>{status}</span>
+  <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS[status]}`}>
+    <span className={`size-1.5 rounded-full ${STATUS_DOT[status]}`} aria-hidden="true" />
+    {status}
+  </span>
 );
 
 // Bar height and count carry the priority, so it does not rely on colour alone.

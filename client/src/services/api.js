@@ -29,5 +29,5 @@ export const listTickets = (filters = {}, signal) => {
 };
 export const getTicket = (id, signal) => request(`/${encodeURIComponent(id)}`, { signal });
 export const createTicket = (body) => request('', { method: 'POST', body });
-export const updateStatus = (id, status) => request(`/${id}`, { method: 'PATCH', body: { status } });
-export const deleteTicket = (id) => request(`/${id}`, { method: 'DELETE' });
+export const updateStatus = (id, status) => request(`/${encodeURIComponent(id)}`, { method: 'PATCH', body: { status } });
+export const deleteTicket = (id) => request(`/${encodeURIComponent(id)}`, { method: 'DELETE' });

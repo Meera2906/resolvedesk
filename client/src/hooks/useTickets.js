@@ -16,9 +16,13 @@ export function useTickets(status, q, sort) {
           listTickets({ status, q, sort }, controller.signal),
           listTickets({}, controller.signal),
         ]);
-        setState({ tickets, all, loading: false, error: '' });
+        if (!controller.signal.aborted) {
+          setState({ tickets, all, loading: false, error: '' });
+        }
       } catch (error) {
-        if (error.name !== 'AbortError') setState((s) => ({ ...s, loading: false, error: error.message }));
+        if (!controller.signal.aborted && error.name !== 'AbortError') {
+          setState((s) => ({ ...s, loading: false, error: error.message }));
+        }
       }
     }, q ? 250 : 0);
     return () => {

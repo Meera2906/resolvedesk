@@ -21,16 +21,33 @@ h1, h2, h3 { @apply font-display tracking-tight; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.6; }
 
-@utility btn { @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors; }
-.btn-primary { @apply btn bg-accent text-white hover:bg-[#3039b4]; }
-.btn-quiet { @apply btn border border-line bg-white hover:bg-paper; }
-.field { @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm focus:border-accent; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-150; }
+.btn-primary { @apply btn bg-accent text-white shadow-sm hover:bg-[#3039b4] active:scale-[0.99]; }
+.btn-quiet { @apply btn border border-line bg-white hover:bg-paper hover:border-ink/20; }
+.field { @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm transition-colors focus:border-accent; }
+.kbd { @apply hidden sm:inline-flex items-center rounded border border-line bg-paper px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted; }
+.grid-surface {
+  background-image: radial-gradient(rgb(20 27 46 / 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
 
-dialog { margin: auto; max-height: 92dvh; color: var(--color-ink); }
-dialog::backdrop { background: rgb(20 27 46 / 0.55); }
-dialog.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; }
-dialog[open] { animation: enter 0.18s ease-out; }
-@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eceef3 25%, #f7f8fb 50%, #eceef3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+
+dialog { margin: auto; max-height: 92dvh; color: var(--color-ink); border: 1px solid rgb(20 27 46 / 0.08); }
+dialog::backdrop { background: rgb(20 27 46 / 0.55); backdrop-filter: blur(2px); }
+dialog.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; border-right: 0; }
+dialog[open] { animation: enter 0.2s cubic-bezier(.2, .8, .2, 1); }
+dialog.drawer[open] { animation: drawer-in 0.24s cubic-bezier(.2, .8, .2, 1); }
+@keyframes enter { from { opacity: 0; transform: translateY(10px) scale(0.99); } }
+@keyframes drawer-in { from { opacity: 0.4; transform: translateX(28px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
